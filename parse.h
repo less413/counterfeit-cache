@@ -24,9 +24,8 @@ static inline int read_line(const char** pp, const char* end, uint32_t* inst, ui
 
         uint64_t nl_check = read ^ 0x0A0A0A0A0A0A0A0AULL; // '\n' converted to 00
         uint64_t cr_check = read ^ 0x0D0D0D0D0D0D0D0DULL; // '\r' converted to 00 
-        uint64_t terminator_flags = (((nl_check - 0x0101010101010101ULL) & ~nl_check)
-                                   | ((cr_check - 0x0101010101010101ULL) & ~cr_check))
-                                   & 0x8080808080808080ULL;
+        uint64_t terminator_flags = ((nl_check - 0x0101010101010101ULL) | (cr_check - 0x0101010101010101ULL))
+                                    & 0x8080808080808080ULL;
         int hex_len = terminator_flags ? (int)(__builtin_ctzll(terminator_flags) >> 3) : 8; // # chars in addr
 
         //                  preserve 0-9, make A-F -> a-f   subtract '0'
