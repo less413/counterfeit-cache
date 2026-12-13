@@ -3,6 +3,8 @@
 a trace-driven multi-core cache coherence simulator
 
 ## Build
+This simulator currently only runs on Linux.
+
 Run `make`.
 
 You should see a `CC-Simulate` binary (and `DCC-Simulate`, but that's for debugging).
