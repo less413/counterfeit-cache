@@ -2,6 +2,7 @@
 #define PARSE_H
 
 #include <stdint.h>
+#include <string.h>
 
 // custom parser that assumes each line contains "<0-2> 0x<32b hex>"
 static inline int read_line(const char** pp, const char* end, uint32_t* inst, uint32_t* addr) {
